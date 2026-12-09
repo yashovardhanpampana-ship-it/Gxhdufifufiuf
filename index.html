@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VELORA — Where Flavour Becomes an Experience</title>
+    <meta
+      name="description"
+      content="Discover VELORA, an upscale contemporary fine dining destination in Hyderabad. Explore seasonal tasting menus, private dining, and table reservations."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VELORA" />
+    <meta property="og:title" content="VELORA — Where Flavour Becomes an Experience" />
+    <meta
+      property="og:description"
+      content="Discover VELORA, an upscale contemporary fine dining destination in Hyderabad. Explore seasonal tasting menus, private dining, and table reservations."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "VELORA",
+        "description": "Where Flavour Becomes an Experience. A conceptual upscale contemporary fine dining showcase designed by ClientXmate.",
+        "servesCuisine": "Contemporary Indian & Modern Tasting Cuisine",
+        "priceRange": "₹₹₹₹",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Plot 42, Road No. 45, Jubilee Hills (Demo Address)",
+          "addressLocality": "Hyderabad",
+          "addressRegion": "Telangana",
+          "postalCode": "500033",
+          "addressCountry": "IN"
+        }
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', 'Georgia', '"Times New Roman"', 'serif'],
+              sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --velora-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      html {
+        background-color: #08080a;
+        color: #f5f0e6;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        scroll-behavior: smooth;
+      }
+      .tabular-nums { font-variant-numeric: tabular-nums; }
+      .text-balance { text-wrap: balance; }
+      .velora-btn-primary {
+        transition: transform 220ms var(--velora-ease), background-color 220ms var(--velora-ease),
+          color 220ms var(--velora-ease), box-shadow 260ms var(--velora-ease);
+      }
+      .velora-btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 24px -8px rgba(212, 180, 117, 0.28);
+      }
+      .velora-btn-primary:active { transform: translateY(0) scale(0.985); }
+      .velora-btn-secondary {
+        transition: transform 220ms var(--velora-ease), background-color 220ms var(--velora-ease),
+          border-color 220ms var(--velora-ease), color 220ms var(--velora-ease);
+      }
+      .velora-btn-secondary:hover { transform: translateY(-1px); }
+      .velora-btn-secondary:active { transform: translateY(0) scale(0.985); }
+      .velora-card {
+        transition: transform 300ms var(--velora-ease), border-color 280ms var(--velora-ease),
+          background-color 280ms var(--velora-ease), box-shadow 320ms var(--velora-ease);
+      }
+      .velora-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 36px -20px rgba(0, 0, 0, 0.75);
+      }
+      .velora-nav-link {
+        position: relative;
+        transition: color 220ms var(--velora-ease);
+      }
+      .velora-nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -2px;
+        height: 1px;
+        background-color: #d4b475;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 260ms var(--velora-ease);
+      }
+      .velora-nav-link:hover::after,
+      .velora-nav-link[data-active="true"]::after {
+        transform: scaleX(1);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 620ms var(--velora-ease), transform 620ms var(--velora-ease);
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @keyframes heroFadeUp {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes heroBgSettle {
+        from { opacity: 0.72; transform: scale(1.07); }
+        to { opacity: 1; transform: scale(1.02); }
+      }
+      @keyframes gentleBounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(5px); }
+      }
+      .hero-bg-anim { animation: heroBgSettle 1.6s var(--velora-ease) forwards; }
+      .hero-stagger-1 { animation: heroFadeUp 0.65s var(--velora-ease) 0.08s both; }
+      .hero-stagger-2 { animation: heroFadeUp 0.75s var(--velora-ease) 0.18s both; }
+      .hero-stagger-3 { animation: heroFadeUp 0.7s var(--velora-ease) 0.28s both; }
+      .hero-stagger-4 { animation: heroFadeUp 0.7s var(--velora-ease) 0.38s both; }
+      .hero-scroll-arrow { animation: gentleBounce 2.2s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        .reveal { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body class="bg-[#08080A] text-[#F5F0E6] antialiased selection:bg-[#D4B475]/30 selection:text-[#F5F0E6]">
+    <!-- HEADER -->
+    <header
+      id="site-header"
+      class="fixed top-0 inset-x-0 z-40 transition-all duration-300 ease-out bg-gradient-to-b from-[#08080A]/80 to-transparent border-b border-transparent"
+    >
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
+        <a
+          href="#hero"
+          class="font-serif text-2xl md:text-[28px] font-medium tracking-[0.22em] text-[#F5F0E6] hover:text-[#E8D2A6] transition-colors duration-200 whitespace-nowrap shrink-0"
+        >
+          VELORA
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 lg:gap-9 text-[13px] tracking-[0.06em]">
+          <a href="#philosophy" class="velora-nav-link py-1 whitespace-nowrap shrink-0 text-[#F5F0E6]/80 hover:text-[#D4B475]">Philosophy</a>
+          <a href="#menu" class="velora-nav-link py-1 whitespace-nowrap shrink-0 text-[#F5F0E6]/80 hover:text-[#D4B475]">Menu</a>
+          <a href="#experiences" class="velora-nav-link py-1 whitespace-nowrap shrink-0 text-[#F5F0E6]/80 hover:text-[#D4B475]">Experiences</a>
+          <a href="#gallery" class="velora-nav-link py-1 whitespace-nowrap shrink-0 text-[#F5F0E6]/80 hover:text-[#D4B475]">Gallery</a>
+          <a href="#contact" class="velora-nav-link py-1 whitespace-nowrap shrink-0 text-[#F5F0E6]/80 hover:text-[#D4B475]">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="#reservations"
+            class="velora-btn-primary hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-medium tracking-[0.12em] uppercase text-[#08080A] bg-[#D4B475] hover:bg-[#E8D2A6] whitespace-nowrap shrink-0"
+          >
+            Reserve a Table
+          </a>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            class="md:hidden relative z-50 inline-flex items-center justify-center w-11 h-11 text-[#F5F0E6] border border-[#D4B475]/25 bg-[#0E0E12]/80 hover:border-[#D4B475]/60 transition-all duration-200"
+          >
+            <span class="relative w-5 h-4 flex flex-col justify-between" aria-hidden="true">
+              <span id="ham-line-1" class="block h-[1.5px] w-full bg-current transition-transform duration-300 origin-center"></span>
+              <span id="ham-line-2" class="block h-[1.5px] w-full bg-current transition-opacity duration-200"></span>
+              <span id="ham-line-3" class="block h-[1.5px] w-full bg-current transition-transform duration-300 origin-center"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE DRAWER -->
+    <div
+      id="mobile-nav-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile Navigation"
+      class="fixed inset-0 z-40 md:hidden bg-[#08080A]/96 backdrop-blur-lg flex-col justify-between p-6 pt-24 hidden opacity-0 transition-opacity duration-300"
+    >
+      <nav aria-label="Mobile Sections" class="flex flex-col gap-4 my-auto py-6">
+        <a href="#philosophy" class="mobile-drawer-link flex items-baseline gap-4 py-2.5 border-b border-white/5 text-[#F5F0E6] hover:text-[#D4B475] transition-colors">
+          <span class="text-xs text-[#D4B475]/70 tabular-nums">01.</span>
+          <span class="font-serif text-3xl tracking-wide">Philosophy</span>
+        </a>
+        <a href="#menu" class="mobile-drawer-link flex items-baseline gap-4 py-2.5 border-b border-white/5 text-[#F5F0E6] hover:text-[#D4B475] transition-colors">
+          <span class="text-xs text-[#D4B475]/70 tabular-nums">02.</span>
+          <span class="font-serif text-3xl tracking-wide">Menu</span>
+        </a>
+        <a href="#experiences" class="mobile-drawer-link flex items-baseline gap-4 py-2.5 border-b border-white/5 text-[#F5F0E6] hover:text-[#D4B475] transition-colors">
+          <span class="text-xs text-[#D4B475]/70 tabular-nums">03.</span>
+          <span class="font-serif text-3xl tracking-wide">Experiences</span>
+        </a>
+        <a href="#gallery" class="mobile-drawer-link flex items-baseline gap-4 py-2.5 border-b border-white/5 text-[#F5F0E6] hover:text-[#D4B475] transition-colors">
+          <span class="text-xs text-[#D4B475]/70 tabular-nums">04.</span>
+          <span class="font-serif text-3xl tracking-wide">Gallery</span>
+        </a>
+        <a href="#contact" class="mobile-drawer-link flex items-baseline gap-4 py-2.5 border-b border-white/5 text-[#F5F0E6] hover:text-[#D4B475] transition-colors">
+          <span class="text-xs text-[#D4B475]/70 tabular-nums">05.</span>
+          <span class="font-serif text-3xl tracking-wide">Contact</span>
+        </a>
+      </nav>
+      <div class="pt-4 border-t border-[#D4B475]/15 space-y-4">
+        <a
+          href="#reservations"
+          class="mobile-drawer-link velora-btn-primary w-full min-h-[44px] flex items-center justify-center px-6 py-3.5 text-xs font-medium tracking-[0.14em] uppercase text-[#08080A] bg-[#D4B475] hover:bg-[#E8D2A6]"
+        >
+          Reserve a Table
+        </a>
+        <p class="text-xs text-[#A8A095] text-center">Jubilee Hills · Hyderabad · Tuesday – Sunday</p>
+      </div>
+    </div>
+
+    <main>
+      <!-- A. HERO -->
+      <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#08080A] pt-20 pb-16">
+        <div class="absolute inset-0 z-0 hero-bg-anim bg-gradient-to-br from-[#1B1610] via-[#0E0D0C] to-[#08080A]">
+          <img
+            data-img="heroInterior"
+            alt="VELORA candlelit obsidian stone dining room with bronze arches and velvet banquettes"
+            class="w-full h-full object-cover object-center"
+          />
+          <div class="absolute inset-0 bg-gradient-to-b from-[#08080A]/80 via-[#08080A]/55 to-[#08080A]/95"></div>
+          <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(8,8,10,0.78)_100%)]"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 text-center">
+          <p class="hero-stagger-1 text-xs sm:text-sm tracking-[0.28em] uppercase text-[#D4B475] mb-6">
+            Jubilee Hills · Hyderabad
+          </p>
+          <h1
+            class="hero-stagger-2 font-serif font-normal text-[#F5F0E6] leading-[1.06] tracking-[-0.01em] text-balance mx-auto max-w-4xl"
+            style="font-size: clamp(2.75rem, 6vw, 5.25rem)"
+          >
+            An Artful Expression of Taste.
+          </h1>
+          <p class="hero-stagger-3 mt-6 text-base sm:text-lg text-[#F5F0E6]/85 max-w-2xl mx-auto leading-relaxed font-normal">
+            Where Flavour Becomes an Experience. Contemporary Indian tasting menus, open-hearth craftsmanship,
+            and candlelit serenity in the heart of Jubilee Hills.
+          </p>
+          <div class="hero-stagger-4 mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
+            <a
+              href="#menu"
+              class="velora-btn-primary group w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2.5 px-8 py-3.5 text-xs font-medium tracking-[0.14em] uppercase bg-[#D4B475] text-[#08080A] hover:bg-[#E8D2A6] whitespace-nowrap"
+            >
+              <span>Explore Our Menu</span>
+              <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+            </a>
+            <a
+              href="#reservations"
+              class="velora-btn-secondary w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center px-8 py-3.5 text-xs font-medium tracking-[0.14em] uppercase text-[#F5F0E6] border border-[#D4B475]/45 bg-[#08080A]/50 backdrop-blur-sm hover:border-[#D4B475] hover:bg-[#D4B475]/10 whitespace-nowrap"
+            >
+              Reserve a Table
+            </a>
+          </div>
+        </div>
+
+        <a
+          href="#philosophy"
+          aria-label="Scroll to Our Philosophy"
+          class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-[#F5F0E6]/65 hover:text-[#D4B475] transition-colors"
+        >
+          <span class="text-[11px] tracking-[0.26em] uppercase">Scroll</span>
+          <span class="hero-scroll-arrow text-[#D4B475] text-sm" aria-hidden="true">↓</span>
+        </a>
+      </section>
+
+      <!-- B. OUR PHILOSOPHY -->
+      <section id="philosophy" class="relative py-24 md:py-32 bg-[#08080A] border-t border-white/5 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+            <div class="lg:col-span-6 relative flex flex-col justify-between reveal">
+              <div class="relative h-full min-h-[380px] sm:min-h-[480px]">
+                <div class="group relative h-full w-full lg:w-[90%] overflow-hidden border border-[#D4B475]/20 bg-[#111115]">
+                  <img
+                    data-img="main"
+                    alt="Artisanal main course plated in warm bronze rim light at VELORA"
+                    class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#08080A]/65 via-transparent to-transparent pointer-events-none"></div>
+                </div>
+                <div class="group hidden sm:block absolute -bottom-6 right-0 w-48 md:w-56 aspect-[4/3] overflow-hidden border border-[#D4B475]/35 bg-[#0E0E12] shadow-2xl">
+                  <img
+                    data-img="beverage"
+                    alt="Smoked saffron cocktail in crystal coupe glass"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 flex flex-col justify-center">
+              <div class="reveal">
+                <p class="text-xs tracking-[0.26em] uppercase text-[#D4B475] mb-4">Our Philosophy</p>
+                <h2
+                  class="font-serif font-normal text-[#F5F0E6] leading-[1.1] text-balance"
+                  style="font-size: clamp(2.1rem, 3.8vw, 3.35rem)"
+                >
+                  More Than Dining. A Feeling.
+                </h2>
+              </div>
+
+              <div class="reveal mt-7 space-y-5 max-w-[65ch] text-[#F5F0E6]/80 leading-relaxed text-[15px] sm:text-base">
+                <p>
+                  Born from a reverence for quiet craftsmanship, VELORA reimagines contemporary Indian gastronomy
+                  through restraint, warmth, and shadow. Every evening begins long before the first candle is
+                  lit—with whole spices roasted to exact temperatures, broths simmered over twelve hours, and
+                  hand-thrown obsidian stoneware warmed to meet the plate.
+                </p>
+                <p class="text-[#A8A095]">
+                  Rather than overwhelming the palate, our kitchen composes courses around clarity of flavour—allowing
+                  memory, aroma, and architecture to unfold in measured harmony.
+                </p>
+              </div>
+
+              <div class="reveal mt-10 pt-8 border-t border-[#D4B475]/20 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="space-y-2 transition-transform duration-200 hover:-translate-y-0.5">
+                  <span class="block text-xs text-[#D4B475] tabular-nums tracking-wider">01.</span>
+                  <h3 class="font-serif text-lg text-[#F5F0E6]">Seasonal Provenance</h3>
+                  <p class="text-xs leading-relaxed text-[#A8A095]">Single-estate spices, heirloom Deccan produce, and micro-harvest botanicals.</p>
+                </div>
+                <div class="space-y-2 transition-transform duration-200 hover:-translate-y-0.5">
+                  <span class="block text-xs text-[#D4B475] tabular-nums tracking-wider">02.</span>
+                  <h3 class="font-serif text-lg text-[#F5F0E6]">Open-Hearth Mastery</h3>
+                  <p class="text-xs leading-relaxed text-[#A8A095]">Gentle wood smoke, slow reductions, and classical French-Indian precision.</p>
+                </div>
+                <div class="space-y-2 transition-transform duration-200 hover:-translate-y-0.5">
+                  <span class="block text-xs text-[#D4B475] tabular-nums tracking-wider">03.</span>
+                  <h3 class="font-serif text-lg text-[#F5F0E6]">Unhurried Hospitality</h3>
+                  <p class="text-xs leading-relaxed text-[#A8A095]">Intimate acoustic architecture calibrated for lingering evening conversation.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. SIGNATURE MENU -->
+      <section id="menu" class="py-24 md:py-32 bg-gradient-to-b from-[#08080A] via-[#0C0B0E] to-[#08080A] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#D4B475]/15">
+            <div>
+              <p class="text-xs tracking-[0.26em] uppercase text-[#D4B475] mb-3">Seasonal Gastronomy</p>
+              <h2 class="font-serif font-normal text-[#F5F0E6] leading-[1.1] text-balance" style="font-size: clamp(2.1rem, 3.8vw, 3.35rem)">
+                Signature Menu
+              </h2>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <div id="menu-tabs" role="tablist" aria-label="Menu Categories" class="flex flex-wrap items-center gap-1 p-1 bg-[#111115] border border-white/10">
+                <button type="button" data-category="Starters" class="menu-tab px-4 py-2 text-xs tracking-[0.1em] uppercase transition-colors duration-200 whitespace-nowrap bg-[#D4B475] text-[#08080A] font-medium">Starters</button>
+                <button type="button" data-category="Main Course" class="menu-tab px-4 py-2 text-xs tracking-[0.1em] uppercase transition-colors duration-200 whitespace-nowrap text-[#F5F0E6]/75 hover:text-[#F5F0E6]">Main Course</button>
+                <button type="button" data-category="Desserts" class="menu-tab px-4 py-2 text-xs tracking-[0.1em] uppercase transition-colors duration-200 whitespace-nowrap text-[#F5F0E6]/75 hover:text-[#F5F0E6]">Desserts</button>
+                <button type="button" data-category="Beverages" class="menu-tab px-4 py-2 text-xs tracking-[0.1em] uppercase transition-colors duration-200 whitespace-nowrap text-[#F5F0E6]/75 hover:text-[#F5F0E6]">Beverages</button>
+              </div>
+              <button
+                id="veg-filter-btn"
+                type="button"
+                aria-pressed="false"
+                class="velora-btn-secondary px-4 py-2.5 text-xs tracking-[0.1em] uppercase border border-white/15 bg-transparent text-[#A8A095] hover:border-[#D4B475]/50 hover:text-[#F5F0E6] whitespace-nowrap"
+              >
+                Vegetarian Filter
+              </button>
+            </div>
+          </div>
+
+          <div id="menu-content" class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"></div>
+        </div>
+      </section>
+
+      <!-- D. SIGNATURE EXPERIENCES -->
+      <section id="experiences" class="py-24 md:py-32 bg-[#08080A] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div>
+              <p class="text-xs tracking-[0.26em] uppercase text-[#D4B475] mb-3">Curated Evenings</p>
+              <h2 class="font-serif font-normal text-[#F5F0E6] leading-[1.1] text-balance" style="font-size: clamp(2.1rem, 3.8vw, 3.35rem)">
+                Signature Experiences
+              </h2>
+            </div>
+            <p class="text-sm text-[#A8A095] max-w-md leading-relaxed">
+              Tailored dining rituals designed around intimacy, seasonal discovery, and dedicated sommelier attention.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+            <article class="reveal velora-card group relative flex flex-col justify-end min-h-[460px] overflow-hidden border border-[#D4B475]/20 hover:border-[#D4B475]/45 bg-[#111115]">
+              <div class="absolute inset-0 overflow-hidden">
+                <img data-img="starter" alt="Chef's Special tasting course" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#08080A] via-[#08080A]/75 to-[#08080A]/25"></div>
+              </div>
+              <div class="relative z-10 p-7 sm:p-8 flex flex-col gap-4">
+                <span class="text-xs tracking-[0.18em] uppercase text-[#D4B475]">Seven-Course Counter Progression</span>
+                <h3 class="font-serif text-3xl text-[#F5F0E6]">Chef's Special</h3>
+                <p class="text-sm text-[#F5F0E6]/80 leading-relaxed">
+                  Seated overlooking the obsidian pass, witness each seasonal plate finished tableside with micro-herbs, warm reductions, and personal commentary from our culinary team.
+                </p>
+                <p class="text-xs text-[#A8A095] tabular-nums pt-2 border-t border-white/10">7 Courses · ₹5,400 per guest · Limited to 8 seats nightly</p>
+                <button type="button" data-prefill="Inquiry for Chef's Special (7-Course Counter Progression)" class="exp-inquire velora-btn-secondary mt-2 inline-flex items-center justify-between w-full px-5 py-3 text-xs tracking-[0.14em] uppercase text-[#F5F0E6] border border-[#D4B475]/40 bg-[#08080A]/70 backdrop-blur-sm hover:bg-[#D4B475] hover:text-[#08080A] hover:border-[#D4B475]">
+                  <span>Inquire for Experience</span><span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="reveal velora-card group relative flex flex-col justify-end min-h-[460px] overflow-hidden border border-[#D4B475]/20 hover:border-[#D4B475]/45 bg-[#111115]">
+              <div class="absolute inset-0 overflow-hidden">
+                <img data-img="heroInterior" alt="Private dining salon at VELORA" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#08080A] via-[#08080A]/75 to-[#08080A]/25"></div>
+              </div>
+              <div class="relative z-10 p-7 sm:p-8 flex flex-col gap-4">
+                <span class="text-xs tracking-[0.18em] uppercase text-[#D4B475]">The Bronze Vault</span>
+                <h3 class="font-serif text-3xl text-[#F5F0E6]">Private Dining</h3>
+                <p class="text-sm text-[#F5F0E6]/80 leading-relaxed">
+                  An acoustically serene, candlelit salon framed by dark stone arches for milestone celebrations, executive dinners, and bespoke family gatherings.
+                </p>
+                <p class="text-xs text-[#A8A095] tabular-nums pt-2 border-t border-white/10">6 to 16 Guests · Custom Menus · Dedicated Sommelier</p>
+                <button type="button" data-prefill="Inquiry for Private Dining (The Bronze Vault)" class="exp-inquire velora-btn-secondary mt-2 inline-flex items-center justify-between w-full px-5 py-3 text-xs tracking-[0.14em] uppercase text-[#F5F0E6] border border-[#D4B475]/40 bg-[#08080A]/70 backdrop-blur-sm hover:bg-[#D4B475] hover:text-[#08080A] hover:border-[#D4B475]">
+                  <span>Inquire for Experience</span><span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="reveal velora-card group relative flex flex-col justify-end min-h-[460px] overflow-hidden border border-[#D4B475]/20 hover:border-[#D4B475]/45 bg-[#111115]">
+              <div class="absolute inset-0 overflow-hidden">
+                <img data-img="main" alt="Weekend Tasting main course" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#08080A] via-[#08080A]/75 to-[#08080A]/25"></div>
+              </div>
+              <div class="relative z-10 p-7 sm:p-8 flex flex-col gap-4">
+                <span class="text-xs tracking-[0.18em] uppercase text-[#D4B475]">Friday – Sunday Harvest Menu</span>
+                <h3 class="font-serif text-3xl text-[#F5F0E6]">Weekend Tasting</h3>
+                <p class="text-sm text-[#F5F0E6]/80 leading-relaxed">
+                  A celebratory weekend ritual pairing heritage Deccan grains, hearth-roasted proteins, and smoked botanical elixirs across five unhurried acts.
+                </p>
+                <p class="text-xs text-[#A8A095] tabular-nums pt-2 border-t border-white/10">Fri – Sun Evenings · ₹4,200 per guest · Beverage Pairing Optional</p>
+                <button type="button" data-prefill="Inquiry for Weekend Tasting Menu" class="exp-inquire velora-btn-secondary mt-2 inline-flex items-center justify-between w-full px-5 py-3 text-xs tracking-[0.14em] uppercase text-[#F5F0E6] border border-[#D4B475]/40 bg-[#08080A]/70 backdrop-blur-sm hover:bg-[#D4B475] hover:text-[#08080A] hover:border-[#D4B475]">
+                  <span>Inquire for Experience</span><span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- E. GALLERY -->
+      <section id="gallery" class="py-24 md:py-32 bg-gradient-to-b from-[#08080A] via-[#0D0C10] to-[#08080A] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div>
+              <p class="text-xs tracking-[0.26em] uppercase text-[#D4B475] mb-3">Atmosphere & Craft</p>
+              <h2 class="font-serif font-normal text-[#F5F0E6] leading-[1.1] text-balance" style="font-size: clamp(2.1rem, 3.8vw, 3.35rem)">
+                Visual Chronicle
+              </h2>
+            </div>
+            <p class="text-sm text-[#A8A095] max-w-md leading-relaxed">
+              Select any frame to inspect the dining room, seasonal plating, and evening hospitality up close.
+            </p>
+          </div>
+
+          <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-12 auto-rows-[240px] sm:auto-rows-[280px] gap-5"></div>
+        </div>
+      </section>
+
+      <!-- GALLERY LIGHTBOX -->
+      <div
+        id="gallery-lightbox"
+        role="dialog"
+        aria-modal="true"
+        class="fixed inset-0 z-50 bg-[#08080A]/95 backdrop-blur-md hidden items-center justify-center p-4 sm:p-8"
+      >
+        <div id="lightbox-panel" class="relative w-full max-w-5xl bg-[#0E0E12] border border-[#D4B475]/30 overflow-hidden">
+          <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+            <div class="flex items-center gap-3 text-xs text-[#A8A095]">
+              <span id="lightbox-category" class="text-[#D4B475] tracking-[0.16em] uppercase"></span>
+              <span aria-hidden="true">·</span>
+              <span id="lightbox-counter" class="tabular-nums"></span>
+            </div>
+            <button id="lightbox-close" type="button" aria-label="Close lightbox" class="w-10 h-10 inline-flex items-center justify-center text-[#F5F0E6] border border-white/15 hover:border-[#D4B475] hover:text-[#D4B475] transition-colors">
+              ✕
+            </button>
+          </div>
+          <div class="relative aspect-[16/10] max-h-[65vh] w-full bg-[#08080A] overflow-hidden">
+            <img id="lightbox-image" alt="" class="w-full h-full object-contain" />
+            <button id="lightbox-prev" type="button" aria-label="Previous gallery image" class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center bg-[#08080A]/80 border border-[#D4B475]/30 text-[#F5F0E6] hover:bg-[#D4B475] hover:text-[#08080A] transition-colors">‹</button>
+            <button id="lightbox-next" type="button" aria-label="Next gallery image" class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center bg-[#08080A]/80 border border-[#D4B475]/30 text-[#F5F0E6] hover:bg-[#D4B475] hover:text-[#08080A] transition-colors">›</button>
+          </div>
+          <div class="px-6 py-5 border-t border-white/10">
+            <h3 id="lightbox-title" class="font-serif text-2xl text-[#F5F0E6]"></h3>
+            <p id="lightbox-caption" class="text-sm text-[#A8A095] mt-1"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- F. RESERVATIONS -->
+      <section id="reservations" class="py-24 md:py-32 bg-[#08080A] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div class="reveal lg:col-span-5 space-y-8">
+              <div>
+                <p class="text-xs tracking-[0.26em] uppercase text-[#D4B475] mb-3">Evening Seating</p>
+                <h2 class="font-serif font-normal text-[#F5F0E6] leading-[1.1] text-balance" style="font-size: clamp(2.1rem, 3.8vw, 3.35rem)">
+                  Reserve Your Table
+                </h2>
+                <p class="mt-5 text-sm sm:text-base text-[#A8A095] leading-relaxed max-w-md">
+                  Dinner service unfolds Tuesday through Sunday from 18:30 to 23:30. Please allow two and a half hours for our tasting progressions.
+                </p>
+              </div>
+              <div class="pt-6 border-t border-white/10 space-y-4 text-sm">
+                <div class="flex justify-between gap-4 py-2 border-b border-white/5"><span class="text-[#A8A095]">Seating Days</span><span class="text-[#F5F0E6]">Tuesday – Sunday</span></div>
+                <div class="flex justify-between gap-4 py-2 border-b border-white/5"><span class="text-[#A8A095]">First & Final Seating</span><span class="text-[#F5F0E6] tabular-nums">18:30 – 22:00 IST</span></div>
+                <div class="flex justify-between gap-4 py-2 border-b border-white/5"><span class="text-[#A8A095]">Private Dining Vault</span><span class="text-[#F5F0E6] tabular-nums">6 – 16 Guests</span></div>
+                <div class="flex justify-between gap-4 py-2"><span class="text-[#A8A095]">Dress Code</span><span class="text-[#F5F0E6]">Smart Evening Attire</span></div>
+              </div>
+              <div role="note" class="p-5 border border-[#D4B475]/30 bg-[#111115] text-xs leading-relaxed text-[#A8A095]">
+                <p class="text-[#F5F0E6] font-medium mb-1">Interactive Demonstration Notice</p>
+                <p>
+                  This reservation workflow demonstrates ClientXmate’s frontend validation and backend-ready booking architecture.
+                  Submissions are simulated locally and are not transmitted to an operating restaurant.
+                </p>
+              </div>
+            </div>
+
+            <div class="reveal lg:col-span-7">
+              <div id="reservation-card" class="border border-[#D4B475]/25 bg-[#0E0E12] p-6 sm:p-10">
+                <form id="reservation-form" novalidate class="space-y-6">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="sm:col-span-2">
+                      <label for="res-guest-name" class="block text-xs tracking-[0.14em] uppercase text-[#F5F0E6]/85 mb-2">Guest Name <span class="text-[#D4B475]">*</span></label>
+                      <input id="res-guest-name" type="text" required placeholder="e.g. Aarav Reddy" class="w-full px-4 py-3 bg-[#141419] border border-white/15 text-[#F5F0E6] placeholder-[#A8A095]/50 text-sm focus:outline-none focus:border-[#D4B475]" />
+                      <p id="err-guest-name" class="hidden mt-1.5 text-xs text-red-300"></p>
+                    </div>
+                    <div>
+                      <label for="res-email" class="block text-xs tracking-[0.14em] uppercase text-[#F5F0E6]/85 mb-2">Email Address <span class="text-[#D4B475]">*</span></label>
+                      <input id="res-email" type="email" required placeholder="guest@example.com" class="w-full px-4 py-3 bg-[#141419] border border-white/15 text-[#F5F0E6] placeholder-[#A8A095]/50 text-sm focus:outline-none focus:border-[#D4B475]" />
+                      <p id="err-email" class="hidden mt-1.5 text-xs text-red-300"></p>
+                    </div>
+                    <div>
+                      <label for="res-phone" class="block text-xs tracking-[0.14em] uppercase text-[#F5F0E6]/85 mb-2">Phone Number <span class="text-[#D4B475]">*</span></label>
+                      <input id="res-phone" type="tel" required placeholder="+91 98490 00000" class="w-full px-4 py-3 bg-[#141419] border border-white/15 text-[#F5F0E6] placeholder-[#A8A095]/50 text-sm tabular-nums focus:outline-none focus:border-[#D4B475]" />
+                      <p id="err-phone" class="hidden mt-1.5 text-xs text-red-300"></p>
+                    </div>
+                    <div>
+                      <label for="res-date" class="block text-xs tracking-[0.14em] uppercase text-[#F5F0E6]/85 mb-2">Date <span class="text-[#D4B475]">*</span></label>
+                      <input id="res-date" type="date" required class="w-full px-4 py-3 bg-[#141419] border border-white/15 text-[#F5F0E6] text-sm tabular-nums focus:outline-none focus:border-[#D4B475] [color-scheme:dark]" />
+                      <p id="err-date" class="hidden mt-1.5 text-xs text-red-300"></p>
+                    </div>
+                    <div>
+                      <label for="res-time" class="block text-xs tracking-[0.14em] uppercase text-[#F5F0E6]/85 mb-2">Preferred Time <span class="text-[#D4B475]">*</span></label>
+                      <select id="res-time" class="w-full px-4 py-3 bg-[#141419] border border-white/15 text-[#F5F0E6] text-sm tabular-nums focus:outline-none focus:border-[#D4B475]">
+                        <option value="18:30">18:30 IST</option>
+                        <option value="19:00">19:00 IST</option>
+                        <option value="19:30" selected>19:30 IST</option>
+                        <option value="20:00">20:00 IST</option>
+                        <option value="20:30">20:30 IST</option>
+                        <option value="21:00">21:00 IST</option>
+                        <option value="21:30">21:30 IST</option>
+                        <option value="22:00">22:00 IST</option>
+                      </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                      <label for="res-guests" class="block text-xs tracking-[0.14em] uppercase text-[#F5F0E6]/85 mb-2">Number of Guests <span class="text-[#D4B475]">*</span></label>
+                      <select id="res-guests" class="w-full px-4 py-3 bg-[#141419] border border-white/15 text-[#F5F0E6] text-sm tabular-nums focus:outline-none focus:border-[#D4B475]">
+                        <option value="1">1 Guest</option>
+                        <option value="2" selected>2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5">5 Guests</option>
+                        <option value="6">6 Guests</option>
+                        <option value="8">8 Guests</option>
+                        <option value="10">10 Guests</option>
+                        <option value="14">14 Guests (Private Dining Inquiry)</option>
+                        <option value="16">16 Guests (The Bronze Vault Full Salon)</option>
+                      </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                      <label for="res-requests" class="block text-xs tracking-[0.14em] uppercase text-[#F5F0E6]/85 mb-2">Special Requests & Dietary Notes</label>
+                      <textarea id="res-requests" rows="3" placeholder="Allergies, tasting menu preferences, or celebration details..." class="w-full px-4 py-3 bg-[#141419] border border-white/15 text-[#F5F0E6] placeholder-[#A8A095]/50 text-sm focus:outline-none focus:border-[#D4B475] resize-y"></textarea>
+                    </div>
+                  </div>
+                  <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <p class="text-xs text-[#A8A095]">Demo submission only · Instant frontend validation</p>
+                    <button type="submit" class="velora-btn-primary inline-flex items-center justify-center min-h-[46px] px-8 py-3.5 text-xs font-medium tracking-[0.14em] uppercase bg-[#D4B475] text-[#08080A] hover:bg-[#E8D2A6] whitespace-nowrap">
+                      Request Table (Demo)
+                    </button>
+                  </div>
+                </form>
+                <div id="reservation-confirmation" class="hidden space-y-6"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- G. TESTIMONIALS -->
+      <section id="testimonials" class="py-24 md:py-32 bg-gradient-to-b from-[#08080A] via-[#0C0B0E] to-[#08080A] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div>
+              <p class="text-xs tracking-[0.26em] uppercase text-[#D4B475] mb-3">Guest Reflections · Demonstration Content</p>
+              <h2 class="font-serif font-normal text-[#F5F0E6] leading-[1.1] text-balance" style="font-size: clamp(2.1rem, 3.8vw, 3.35rem)">
+                Voices From the Table
+              </h2>
+            </div>
+            <p class="text-xs text-[#A8A095] max-w-sm leading-relaxed">
+              Fictional sample guest reviews created for this VELORA portfolio demonstration.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+            <div class="reveal velora-card border border-white/10 hover:border-[#D4B475]/35 bg-[#0E0E12] p-8 flex flex-col justify-between gap-8">
+              <div class="space-y-4">
+                <span aria-hidden="true" class="block font-serif text-4xl leading-none text-[#D4B475]/60">“</span>
+                <blockquote class="font-serif text-xl text-[#F5F0E6]/90 leading-relaxed">
+                  Every course arrived with quiet theatricality—especially the charred cauliflower velouté and the smoked saffron elixir. The pacing allowed our entire evening to unfold without haste.
+                </blockquote>
+              </div>
+              <footer class="pt-5 border-t border-white/10 space-y-1">
+                <p class="text-sm font-medium text-[#F5F0E6]">Ananya Deshmukh</p>
+                <p class="text-xs text-[#A8A095]">Architectural Principal, Hyderabad</p>
+                <p class="text-[11px] tracking-[0.12em] uppercase text-[#D4B475]/80 pt-1">Weekend Tasting · Sample Review</p>
+              </footer>
+            </div>
+
+            <div class="reveal velora-card border border-white/10 hover:border-[#D4B475]/35 bg-[#0E0E12] p-8 flex flex-col justify-between gap-8">
+              <div class="space-y-4">
+                <span aria-hidden="true" class="block font-serif text-4xl leading-none text-[#D4B475]/60">“</span>
+                <blockquote class="font-serif text-xl text-[#F5F0E6]/90 leading-relaxed">
+                  We hosted twelve visiting partners inside The Bronze Vault. The acoustics, warm candlelight, and bespoke seven-course menu set a standard rarely seen in contemporary hospitality.
+                </blockquote>
+              </div>
+              <footer class="pt-5 border-t border-white/10 space-y-1">
+                <p class="text-sm font-medium text-[#F5F0E6]">Vikramaditya Rao</p>
+                <p class="text-xs text-[#A8A095]">Managing Partner, Deccan Capital</p>
+                <p class="text-[11px] tracking-[0.12em] uppercase text-[#D4B475]/80 pt-1">Private Dining · Sample Review</p>
+              </footer>
+            </div>
+
+            <div class="reveal velora-card border border-white/10 hover:border-[#D4B475]/35 bg-[#0E0E12] p-8 flex flex-col justify-between gap-8">
+              <div class="space-y-4">
+                <span aria-hidden="true" class="block font-serif text-4xl leading-none text-[#D4B475]/60">“</span>
+                <blockquote class="font-serif text-xl text-[#F5F0E6]/90 leading-relaxed">
+                  What lingers is the restraint—nothing on the plate is accidental. From the roasted cardamom dome to the unhurried service, VELORA feels deeply personal.
+                </blockquote>
+              </div>
+              <footer class="pt-5 border-t border-white/10 space-y-1">
+                <p class="text-sm font-medium text-[#F5F0E6]">Meera Krishnan</p>
+                <p class="text-xs text-[#A8A095]">Culinary Essayist & Sommelier</p>
+                <p class="text-[11px] tracking-[0.12em] uppercase text-[#D4B475]/80 pt-1">Chef's Counter · Sample Review</p>
+              </footer>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- H. LOCATION & CONTACT -->
+      <section id="contact" class="py-24 md:py-32 bg-[#08080A] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+            <div class="reveal lg:col-span-5 flex flex-col justify-between gap-8">
+              <div>
+                <p class="text-xs tracking-[0.26em] uppercase text-[#D4B475] mb-3">Visit VELORA</p>
+                <h2 class="font-serif font-normal text-[#F5F0E6] leading-[1.1] text-balance" style="font-size: clamp(2.1rem, 3.8vw, 3.35rem)">
+                  Location & Concierge
+                </h2>
+              </div>
+              <div class="space-y-6 text-sm">
+                <div class="pb-5 border-b border-white/10">
+                  <p class="text-xs uppercase tracking-[0.14em] text-[#A8A095] mb-1">Address (Fictional Demonstration Address)</p>
+                  <p class="text-[#F5F0E6]">Plot 42, Road No. 45, Jubilee Hills</p>
+                  <p class="text-[#F5F0E6]/80">Hyderabad, Telangana 500033</p>
+                </div>
+                <div class="pb-5 border-b border-white/10">
+                  <p class="text-xs uppercase tracking-[0.14em] text-[#A8A095] mb-1">Opening Hours</p>
+                  <p class="text-[#F5F0E6]">Tuesday – Sunday · 18:30 – 23:30 IST</p>
+                  <p class="text-[#A8A095] mt-0.5">Closed Mondays</p>
+                </div>
+                <div class="pb-5 border-b border-white/10">
+                  <p class="text-xs uppercase tracking-[0.14em] text-[#A8A095] mb-1">Telephone Placeholder</p>
+                  <a href="tel:+914055500192" class="text-[#F5F0E6] hover:text-[#D4B475] tabular-nums">+91 40 5550 0192 (Demo)</a>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-[0.14em] text-[#A8A095] mb-1">Concierge Email Placeholder</p>
+                  <a href="mailto:concierge@velora-demo.example" class="text-[#F5F0E6] hover:text-[#D4B475]">concierge@velora-demo.example</a>
+                </div>
+              </div>
+              <div class="pt-2">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Road+No+45+Jubilee+Hills+Hyderabad"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="velora-btn-primary inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-xs font-medium tracking-[0.14em] uppercase bg-[#D4B475] text-[#08080A] hover:bg-[#E8D2A6]"
+                >
+                  <span>Get Directions</span><span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="reveal lg:col-span-7">
+              <div class="velora-card group relative h-full min-h-[380px] border border-[#D4B475]/25 hover:border-[#D4B475]/45 bg-[#0E0E12] overflow-hidden flex flex-col justify-between p-6 sm:p-8">
+                <svg aria-hidden="true" viewBox="0 0 800 500" class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none transition-transform duration-700 ease-out group-hover:scale-[1.02]">
+                  <defs>
+                    <pattern id="velora-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#D4B475" stroke-opacity="0.14" stroke-width="1" />
+                    </pattern>
+                  </defs>
+                  <rect width="800" height="500" fill="url(#velora-grid)" />
+                  <path d="M -20 340 Q 260 280 420 240 T 820 150" fill="none" stroke="#D4B475" stroke-opacity="0.45" stroke-width="2.5" />
+                  <path d="M 180 -20 Q 250 180 415 245 T 580 520" fill="none" stroke="#F5F0E6" stroke-opacity="0.2" stroke-width="1.5" />
+                  <circle cx="412" cy="242" r="48" fill="none" stroke="#D4B475" stroke-opacity="0.25" stroke-width="1" />
+                  <circle cx="412" cy="242" r="90" fill="none" stroke="#D4B475" stroke-opacity="0.12" stroke-width="1" />
+                </svg>
+
+                <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+                  <span class="text-xs tracking-[0.18em] uppercase text-[#D4B475]">Google Maps Integration Placeholder</span>
+                  <span class="text-xs text-[#A8A095] tabular-nums">17.4326° N, 78.4071° E</span>
+                </div>
+
+                <div class="relative z-10 my-auto flex flex-col items-center text-center py-8">
+                  <div class="w-12 h-12 flex items-center justify-center border border-[#D4B475] bg-[#08080A]/90 text-[#D4B475] mb-4 transition-transform duration-300 group-hover:-translate-y-1">
+                    ⌖
+                  </div>
+                  <p class="font-serif text-2xl sm:text-3xl text-[#F5F0E6]">VELORA · Jubilee Hills</p>
+                  <p class="text-xs text-[#A8A095] mt-2 max-w-sm">
+                    Road No. 45, Jubilee Hills, Hyderabad (Fictional Demo Location). Ready for live Google Maps embed or Maps JS SDK integration.
+                  </p>
+                </div>
+
+                <div class="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/10 text-xs text-[#A8A095]">
+                  <span>Valet Arrival at Main Stone Arch</span>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Road+No+45+Jubilee+Hills+Hyderabad" target="_blank" rel="noopener noreferrer" class="text-[#D4B475] hover:text-[#E8D2A6] underline underline-offset-4">
+                    Open Jubilee Hills in Maps
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- I. FOOTER -->
+    <footer class="bg-[#060608] border-t border-[#D4B475]/20 pt-16 pb-24 sm:pb-16">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+          <div class="lg:col-span-4 space-y-4">
+            <a href="#hero" class="inline-block font-serif text-3xl tracking-[0.22em] text-[#F5F0E6] hover:text-[#E8D2A6] transition-colors">VELORA</a>
+            <p class="font-serif italic text-lg text-[#D4B475]">Where Flavour Becomes an Experience.</p>
+            <p class="text-xs text-[#A8A095] leading-relaxed max-w-xs">
+              A contemporary fine-dining showcase set in Jubilee Hills, Hyderabad. Created exclusively as a luxury hospitality web demonstration.
+            </p>
+          </div>
+          <div class="lg:col-span-3 space-y-4">
+            <h3 class="text-xs tracking-[0.2em] uppercase text-[#D4B475]">Navigation</h3>
+            <ul class="space-y-2.5 text-sm text-[#A8A095]">
+              <li><a href="#philosophy" class="velora-nav-link inline-block hover:text-[#F5F0E6]">Philosophy</a></li>
+              <li><a href="#menu" class="velora-nav-link inline-block hover:text-[#F5F0E6]">Signature Menu</a></li>
+              <li><a href="#experiences" class="velora-nav-link inline-block hover:text-[#F5F0E6]">Experiences</a></li>
+              <li><a href="#gallery" class="velora-nav-link inline-block hover:text-[#F5F0E6]">Visual Chronicle</a></li>
+              <li><a href="#reservations" class="velora-nav-link inline-block hover:text-[#F5F0E6]">Reservations</a></li>
+              <li><a href="#contact" class="velora-nav-link inline-block hover:text-[#F5F0E6]">Location & Contact</a></li>
+            </ul>
+          </div>
+          <div class="lg:col-span-2 space-y-4">
+            <h3 class="text-xs tracking-[0.2em] uppercase text-[#D4B475]">Menu</h3>
+            <ul class="space-y-2.5 text-sm text-[#A8A095]">
+              <li><a href="#menu" data-footer-cat="Starters" class="footer-cat-link velora-nav-link inline-block hover:text-[#F5F0E6]">Starters</a></li>
+              <li><a href="#menu" data-footer-cat="Main Course" class="footer-cat-link velora-nav-link inline-block hover:text-[#F5F0E6]">Main Course</a></li>
+              <li><a href="#menu" data-footer-cat="Desserts" class="footer-cat-link velora-nav-link inline-block hover:text-[#F5F0E6]">Desserts</a></li>
+              <li><a href="#menu" data-footer-cat="Beverages" class="footer-cat-link velora-nav-link inline-block hover:text-[#F5F0E6]">Beverages</a></li>
+            </ul>
+          </div>
+          <div class="lg:col-span-3 space-y-4">
+            <h3 class="text-xs tracking-[0.2em] uppercase text-[#D4B475]">Concierge & Socials</h3>
+            <div class="space-y-2 text-sm text-[#A8A095]">
+              <p>Plot 42, Road No. 45, Jubilee Hills</p>
+              <p>Hyderabad, Telangana 500033</p>
+              <p class="pt-1 tabular-nums text-[#F5F0E6]/85">+91 40 5550 0192 (Demo)</p>
+              <p class="text-[#F5F0E6]/85">concierge@velora-demo.example</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A8A095]">
+          <p>© 2026 VELORA. Fictional Restaurant Demonstration.</p>
+          <a href="https://clientxmate.com" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1.5 text-[#D4B475] hover:text-[#E8D2A6] transition-colors">
+            <span>Digital Experience Crafted by ClientXmate</span><span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- FLOATING CONTROLS -->
+    <a
+      href="https://clientxmate.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Demo Website by ClientXmate"
+      class="velora-btn-secondary fixed bottom-4 left-4 z-30 inline-flex items-center px-3.5 py-2 text-[10px] sm:text-[11px] font-medium tracking-[0.16em] uppercase text-[#E8D2A6] bg-[#0B0B0E]/85 backdrop-blur-md border border-[#D4B475]/40 hover:border-[#D4B475] hover:bg-[#141419]/95 whitespace-nowrap shadow-lg"
+    >
+      ✦ DEMO WEBSITE BY CLIENTXMATE
+    </a>
+
+    <button
+      id="back-to-top"
+      type="button"
+      aria-label="Back to top"
+      class="velora-btn-secondary fixed bottom-4 right-4 z-30 w-10 h-10 sm:w-11 sm:h-11 hidden items-center justify-center bg-[#0B0B0E]/85 backdrop-blur-md border border-[#D4B475]/40 text-[#D4B475] hover:bg-[#D4B475] hover:text-[#08080A] shadow-lg"
+    >
+      ↑
+    </button>
+
+    <script>
+      (function () {
+        // Configure your 5 image paths or hosted URLs here
+        const IMAGES = {
+          heroInterior: "./src/assets/images/velora_hero_interior_1796635521424.jpg",
+          starter: "./src/assets/images/velora_starter_dish_1796635521838.jpg",
+          main: "./src/assets/images/velora_main_dish_1796635523230.jpg",
+          dessert: "./src/assets/images/velora_dessert_dish_1796635523732.jpg",
+          beverage: "./src/assets/images/velora_beverage_elixir_1796635524229.jpg"
+        };
+
+        document.querySelectorAll("img[data-img]").forEach((img) => {
+          const key = img.getAttribute("data-img");
+          if (IMAGES[key]) img.src = IMAGES[key];
+          img.onerror = function () { this.style.display = "none"; };
+        });
+
+        const header = document.getElementById("site-header");
+        const backToTop = document.getElementById("back-to-top");
+        const onScroll = () => {
+          if (window.scrollY > 36) {
+            header.classList.add("bg-[#08080A]/90", "backdrop-blur-md", "border-[#D4B475]/20", "shadow-[0_8px_32px_rgba(0,0,0,0.45)]");
+            header.classList.remove("bg-gradient-to-b", "from-[#08080A]/80", "to-transparent", "border-transparent");
+          } else {
+            header.classList.remove("bg-[#08080A]/90", "backdrop-blur-md", "border-[#D4B475]/20", "shadow-[0_8px_32px_rgba(0,0,0,0.45)]");
+            header.classList.add("bg-gradient-to-b", "from-[#08080A]/80", "to-transparent", "border-transparent");
+          }
+          if (window.scrollY > 480) {
+            backToTop.classList.remove("hidden");
+            backToTop.classList.add("inline-flex");
+          } else {
+            backToTop.classList.add("hidden");
+            backToTop.classList.remove("inline-flex");
+          }
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+        const navLinks = document.querySelectorAll("header nav a.velora-nav-link");
+        const sectionObserver = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+            if (visible.length > 0) {
+              const id = "#" + visible[0].target.id;
+              navLinks.forEach((link) => link.setAttribute("data-active", link.getAttribute("href") === id ? "true" : "false"));
+            }
+          },
+          { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35] }
+        );
+        ["philosophy", "menu", "experiences", "gallery", "contact"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) sectionObserver.observe(el);
+        });
+
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+        const toggleBtn = document.getElementById("mobile-menu-toggle");
+        const drawer = document.getElementById("mobile-nav-drawer");
+        const ham1 = document.getElementById("ham-line-1");
+        const ham2 = document.getElementById("ham-line-2");
+        const ham3 = document.getElementById("ham-line-3");
+        let drawerOpen = false;
+
+        const setDrawer = (open) => {
+          drawerOpen = open;
+          toggleBtn.setAttribute("aria-expanded", String(open));
+          document.body.style.overflow = open ? "hidden" : "";
+          if (open) {
+            drawer.classList.remove("hidden");
+            drawer.classList.add("flex");
+            requestAnimationFrame(() => drawer.classList.remove("opacity-0"));
+            ham1.classList.add("translate-y-[7px]", "rotate-45");
+            ham2.classList.add("opacity-0");
+            ham3.classList.add("-translate-y-[7.5px]", "-rotate-45");
+          } else {
+            drawer.classList.add("opacity-0");
+            setTimeout(() => {
+              if (!drawerOpen) {
+                drawer.classList.add("hidden");
+                drawer.classList.remove("flex");
+              }
+            }, 250);
+            ham1.classList.remove("translate-y-[7px]", "rotate-45");
+            ham2.classList.remove("opacity-0");
+            ham3.classList.remove("-translate-y-[7.5px]", "-rotate-45");
+          }
+        };
+        toggleBtn.addEventListener("click", () => setDrawer(!drawerOpen));
+        document.querySelectorAll(".mobile-drawer-link").forEach((link) => {
+          link.addEventListener("click", () => setDrawer(false));
+        });
+
+        const MENU_ITEMS = [
+          { id: "s1", category: "Starters", name: "Charred Heirloom Cauliflower & Saffron Velouté", desc: "Wood-roasted purple and golden florets resting in Kashmir saffron truffle velouté, crisp lotus root, and sorrel leaves.", note: "Earthy char balanced with silky saffron warmth and delicate crunch.", price: 1250, veg: true, sig: true, img: IMAGES.starter },
+          { id: "s2", category: "Starters", name: "Hearth-Smoked Burrata & Figs", desc: "Artisanal burrata infused with cardamom smoke, roasted Deccan figs, toasted pistachio dukkah, and aged kokum glaze.", note: "Creamy richness lifted by tart kokum and aromatic green cardamom.", price: 1380, veg: true, sig: false, img: IMAGES.starter },
+          { id: "s3", category: "Starters", name: "Seared Hokkaido Scallop & Moilee Foam", desc: "Caramelized sea scallops over fermented rice crisp, coconut-turmeric emulsion, and curry leaf oil.", note: "Coastal sweetness framed by gentle Malabar spice and roasted curry leaf.", price: 1650, veg: false, sig: false, img: IMAGES.main },
+          { id: "m1", category: "Main Course", name: "Slow-Braised Spiced Lamb Saddle", desc: "Twelve-hour braised lamb medallion with black garlic glaze, saffron reduction, charred shallots, and heirloom baby carrots.", note: "Velvety depth with umami black garlic and aromatic Deccan whole spices.", price: 2650, veg: false, sig: true, img: IMAGES.main },
+          { id: "m2", category: "Main Course", name: "Wild Morel & Black Truffle Mille-Feuille", desc: "Layered smoked wild mushrooms and celeriac silk over spiced cashew jus, caramelized baby onions, and saffron oil.", note: "Forest-floor complexity with a lingering roasted spice finish.", price: 2150, veg: true, sig: true, img: IMAGES.starter },
+          { id: "m3", category: "Main Course", name: "Tellicherry Crusted Chilean Sea Bass", desc: "Pan-roasted sea bass fillet with cracked black pepper crust, charred fennel purée, and tamarind beurre blanc.", note: "Flaky buttery texture contrasted with bright, smoky peppercorn heat.", price: 2850, veg: false, sig: false, img: IMAGES.main },
+          { id: "d1", category: "Desserts", name: "70% Couverture & Roasted Cardamom Dome", desc: "Mirror-glazed single-origin dark chocolate dome, pistachio praline crumble, wild berry coulis, and spun gold sugar.", note: "Intense cacao bitterness softened by fragrant green cardamom and tart berries.", price: 1150, veg: true, sig: true, img: IMAGES.dessert },
+          { id: "d2", category: "Desserts", name: "Saffron Malai & Rosewater Mille-Feuille", desc: "Caramelized puff pastry layers with whipped clotted cream, Kashmiri saffron threads, and candied rose petals.", note: "Crisp caramelized pastry with floral, delicate nostalgia.", price: 980, veg: true, sig: false, img: IMAGES.dessert },
+          { id: "d3", category: "Desserts", name: "Warm Jaggery & Roasted Hazelnut Torte", desc: "Palm jaggery fondant served alongside smoked vanilla bean gelato and sea-salt caramel tuile.", note: "Deep toasted caramel notes paired with cool smoky vanilla.", price: 1050, veg: true, sig: false, img: IMAGES.dessert },
+          { id: "b1", category: "Beverages", name: "Smoked Saffron & Marigold Elixir", desc: "Botanical amber infusion with Pampore saffron, clarified citrus, smoked vetiver mist, and hand-carved crystal ice.", note: "Fragrant, dry, and luminous with lingering sandalwood smoke.", price: 950, veg: true, sig: true, img: IMAGES.beverage },
+          { id: "b2", category: "Beverages", name: "Velora Reserve Barrel-Aged Reserve", desc: "Slow-rested spiced vermouth, charred orange peel, bitter gentian, and wild kokum botanical reduction.", note: "Velvety bittersweet balance designed to open the palate.", price: 1200, veg: true, sig: false, img: IMAGES.beverage },
+          { id: "b3", category: "Beverages", name: "First-Flush Darjeeling Zero-Proof Reserve", desc: "Cold-macerated spring tea infused with white peach, green cardamom, and fine mineral effervescence.", note: "Crisp muscatel tea aromatics with a champagne-like dry finish.", price: 780, veg: true, sig: false, img: IMAGES.beverage }
+        ];
+
+        let activeCategory = "Starters";
+        let vegOnly = false;
+        let selectedDishId = null;
+        const menuContent = document.getElementById("menu-content");
+        const vegBtn = document.getElementById("veg-filter-btn");
+        const tabs = document.querySelectorAll(".menu-tab");
+        const reqInput = document.getElementById("res-requests");
+
+        const prefillReservation = (note) => {
+          reqInput.value = note;
+          document.getElementById("reservations").scrollIntoView({ behavior: "smooth" });
+        };
+
+        const renderMenu = () => {
+          tabs.forEach((t) => {
+            const active = t.getAttribute("data-category") === activeCategory;
+            t.className = "menu-tab px-4 py-2 text-xs tracking-[0.1em] uppercase transition-colors duration-200 whitespace-nowrap " +
+              (active ? "bg-[#D4B475] text-[#08080A] font-medium" : "text-[#F5F0E6]/75 hover:text-[#F5F0E6]");
+          });
+
+          const items = MENU_ITEMS.filter((i) => i.category === activeCategory && (!vegOnly || i.veg));
+          if (items.length === 0) {
+            menuContent.innerHTML = `<div class="lg:col-span-12 py-16 text-center border border-white/10 bg-[#111115]"><p class="font-serif text-2xl text-[#F5F0E6] mb-2">No vegetarian courses in this category filter.</p><button id="clear-veg-btn" class="mt-3 text-xs tracking-[0.14em] uppercase text-[#D4B475] underline underline-offset-4">View all ${activeCategory}</button></div>`;
+            document.getElementById("clear-veg-btn").addEventListener("click", () => {
+              vegOnly = false;
+              vegBtn.textContent = "Vegetarian Filter";
+              vegBtn.setAttribute("aria-pressed", "false");
+              renderMenu();
+            });
+            return;
+          }
+
+          const spotlight = items.find((i) => i.id === selectedDishId) || items[0];
+          const spotlightHtml = `
+            <div class="lg:col-span-5 lg:sticky lg:top-28 border border-[#D4B475]/20 bg-[#111115] overflow-hidden">
+              <div class="group relative aspect-[4/3] overflow-hidden bg-[#0E0E12]">
+                <img src="${spotlight.img}" alt="${spotlight.name}" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#111115] via-transparent to-transparent pointer-events-none"></div>
+              </div>
+              <div class="p-6 sm:p-8 space-y-4">
+                <div class="flex items-center justify-between gap-4 text-xs text-[#D4B475] tracking-[0.14em] uppercase">
+                  <span>${spotlight.category}</span>
+                  <span class="tabular-nums text-base font-medium text-[#F5F0E6]">₹${spotlight.price.toLocaleString("en-IN")}</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl text-[#F5F0E6] leading-snug">${spotlight.name}</h3>
+                <p class="text-sm text-[#F5F0E6]/80 leading-relaxed">${spotlight.desc}</p>
+                <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                  <p class="text-xs italic font-serif text-[#D4B475]/90 max-w-xs">“${spotlight.note}”</p>
+                  <button type="button" data-reserve="${spotlight.name}" class="menu-reserve-btn text-xs tracking-[0.14em] uppercase text-[#D4B475] hover:text-[#E8D2A6] underline underline-offset-4">Request Course</button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const listHtml = items.map((d, idx) => {
+            const selected = d.id === spotlight.id;
+            const vegBadge = `<span class="inline-flex items-center gap-1.5 text-[11px] tracking-[0.08em] uppercase text-[#A8A095]"><span class="w-3 h-3 border ${d.veg ? "border-emerald-400/70" : "border-amber-500/70"} flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full ${d.veg ? "bg-emerald-400" : "bg-amber-500"}"></span></span><span>${d.veg ? "Vegetarian" : "Chef Cut"}</span></span>`;
+            return `
+              <article class="velora-card group border ${selected ? "border-[#D4B475]/55 bg-[#141419]" : "border-white/10 bg-[#0E0E12] hover:border-[#D4B475]/35"}">
+                <div class="flex flex-col sm:flex-row items-stretch">
+                  <button type="button" data-select-dish="${d.id}" class="sm:w-44 md:w-48 aspect-[4/3] sm:aspect-auto shrink-0 overflow-hidden bg-[#08080A]">
+                    <img src="${d.img}" alt="${d.name}" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  </button>
+                  <div class="flex-1 p-5 sm:p-6 flex flex-col justify-between gap-4">
+                    <div>
+                      <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+                        <div class="flex items-center gap-3 text-xs text-[#A8A095]">
+                          <span class="tabular-nums text-[#D4B475]/80">0${idx + 1}.</span>
+                          ${vegBadge}
+                          ${d.sig ? `<span aria-hidden="true">·</span><span class="text-[#D4B475] tracking-[0.08em] uppercase text-[11px]">Chef Signature</span>` : ""}
+                        </div>
+                        <span class="font-sans text-base font-medium text-[#F5F0E6] tabular-nums">₹${d.price.toLocaleString("en-IN")}</span>
+                      </div>
+                      <h3 class="font-serif text-xl sm:text-2xl text-[#F5F0E6]"><button type="button" data-select-dish="${d.id}" class="text-left">${d.name}</button></h3>
+                      <p class="mt-2 text-sm text-[#A8A095] leading-relaxed">${d.desc}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-white/5 text-xs">
+                      <button type="button" data-select-dish="${d.id}" class="text-[#F5F0E6]/75 hover:text-[#D4B475] tracking-[0.1em] uppercase">${selected ? "Currently Viewing" : "View Tasting Note"}</button>
+                      <button type="button" data-reserve="${d.name}" class="menu-reserve-btn text-[#D4B475] hover:text-[#E8D2A6] tracking-[0.1em] uppercase">Reserve</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("");
+
+          menuContent.innerHTML = spotlightHtml + `<div class="lg:col-span-7 grid grid-cols-1 gap-5">${listHtml}</div>`;
+          menuContent.querySelectorAll("[data-select-dish]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              selectedDishId = btn.getAttribute("data-select-dish");
+              renderMenu();
+            });
+          });
+          menuContent.querySelectorAll(".menu-reserve-btn").forEach((btn) => {
+            btn.addEventListener("click", () => prefillReservation("Course Request: " + btn.getAttribute("data-reserve")));
+          });
+        };
+
+        tabs.forEach((t) => {
+          t.addEventListener("click", () => {
+            activeCategory = t.getAttribute("data-category");
+            selectedDishId = null;
+            renderMenu();
+          });
+        });
+        vegBtn.addEventListener("click", () => {
+          vegOnly = !vegOnly;
+          vegBtn.textContent = vegOnly ? "Showing Vegetarian" : "Vegetarian Filter";
+          vegBtn.setAttribute("aria-pressed", String(vegOnly));
+          vegBtn.className = "velora-btn-secondary px-4 py-2.5 text-xs tracking-[0.1em] uppercase border whitespace-nowrap " +
+            (vegOnly ? "border-emerald-400/60 bg-emerald-950/30 text-emerald-200" : "border-white/15 bg-transparent text-[#A8A095] hover:border-[#D4B475]/50 hover:text-[#F5F0E6]");
+          selectedDishId = null;
+          renderMenu();
+        });
+        document.querySelectorAll(".footer-cat-link").forEach((link) => {
+          link.addEventListener("click", () => {
+            activeCategory = link.getAttribute("data-footer-cat");
+            selectedDishId = null;
+            renderMenu();
+          });
+        });
+        renderMenu();
+
+        document.querySelectorAll(".exp-inquire").forEach((btn) => {
+          btn.addEventListener("click", () => prefillReservation(btn.getAttribute("data-prefill")));
+        });
+
+        const GALLERY = [
+          { title: "The Obsidian Main Dining Room", cat: "Restaurant Interiors", caption: "Hand-chiseled dark stone walls, brushed bronze arches, and intimate amber candlelight.", img: IMAGES.heroInterior, span: "md:col-span-7 md:row-span-2" },
+          { title: "Precision & Saffron Finish", cat: "Chef Preparation", caption: "Heirloom cauliflower florets dressed tableside with crisp lotus root, gold leaf, and saffron velouté.", img: IMAGES.starter, span: "md:col-span-5" },
+          { title: "Hearth & Black Garlic", cat: "Food Photography", caption: "Twelve-hour slow-braised lamb saddle plated on artisanal charcoal ceramic.", img: IMAGES.main, span: "md:col-span-5" },
+          { title: "Spun Gold & Cardamom", cat: "Food Photography", caption: "Single-origin dark chocolate couverture dome finished with spun amber sugar.", img: IMAGES.dessert, span: "md:col-span-6" },
+          { title: "Evening Bar & Smoked Elixirs", cat: "Dining Experiences", caption: "Botanical infusions and small-batch zero-proof reserves served at the obsidian bar.", img: IMAGES.beverage, span: "md:col-span-6" }
+        ];
+
+        const galleryGrid = document.getElementById("gallery-grid");
+        const lightbox = document.getElementById("gallery-lightbox");
+        let lbIdx = null;
+
+        galleryGrid.innerHTML = GALLERY.map((item, idx) => `
+          <div class="velora-card group relative overflow-hidden border border-white/10 hover:border-[#D4B475]/40 bg-[#111115] ${item.span}">
+            <button type="button" data-lb-idx="${idx}" aria-label="Open ${item.title} in lightbox" class="relative w-full h-full text-left block">
+              <img src="${item.img}" alt="${item.title}" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#08080A]/90 via-[#08080A]/25 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-4">
+                <div>
+                  <p class="text-[11px] tracking-[0.18em] uppercase text-[#D4B475] mb-1">${item.cat}</p>
+                  <h3 class="font-serif text-xl sm:text-2xl text-[#F5F0E6]">${item.title}</h3>
+                </div>
+                <span class="w-9 h-9 shrink-0 flex items-center justify-center border border-[#D4B475]/40 bg-[#08080A]/70 text-[#D4B475] group-hover:bg-[#D4B475] group-hover:text-[#08080A] transition-colors">⤢</span>
+              </div>
+            </button>
+          </div>
+        `).join("");
+
+        const updateLightbox = (idx) => {
+          lbIdx = idx;
+          if (idx === null) {
+            lightbox.classList.add("hidden");
+            lightbox.classList.remove("flex");
+            document.body.style.overflow = "";
+            return;
+          }
+          const item = GALLERY[idx];
+          document.getElementById("lightbox-category").textContent = item.cat;
+          document.getElementById("lightbox-counter").textContent = `${idx + 1} / ${GALLERY.length}`;
+          const img = document.getElementById("lightbox-image");
+          img.src = item.img;
+          img.alt = item.title;
+          document.getElementById("lightbox-title").textContent = item.title;
+          document.getElementById("lightbox-caption").textContent = item.caption;
+          lightbox.classList.remove("hidden");
+          lightbox.classList.add("flex");
+          document.body.style.overflow = "hidden";
+        };
+
+        galleryGrid.querySelectorAll("[data-lb-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => updateLightbox(Number(btn.getAttribute("data-lb-idx"))));
+        });
+        document.getElementById("lightbox-close").addEventListener("click", () => updateLightbox(null));
+        document.getElementById("lightbox-prev").addEventListener("click", () => updateLightbox((lbIdx - 1 + GALLERY.length) % GALLERY.length));
+        document.getElementById("lightbox-next").addEventListener("click", () => updateLightbox((lbIdx + 1) % GALLERY.length));
+        lightbox.addEventListener("click", (e) => { if (e.target === lightbox) updateLightbox(null); });
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            if (drawerOpen) setDrawer(false);
+            if (lbIdx !== null) updateLightbox(null);
+          } else if (lbIdx !== null && e.key === "ArrowLeft") {
+            updateLightbox((lbIdx - 1 + GALLERY.length) % GALLERY.length);
+          } else if (lbIdx !== null && e.key === "ArrowRight") {
+            updateLightbox((lbIdx + 1) % GALLERY.length);
+          }
+        });
+
+        const resDateInput = document.getElementById("res-date");
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        if (tomorrow.getDay() === 1) tomorrow.setDate(tomorrow.getDate() + 1);
+        resDateInput.value = tomorrow.toISOString().split("T")[0];
+        resDateInput.min = new Date().toISOString().split("T")[0];
+
+        const resForm = document.getElementById("reservation-form");
+        const resConfirm = document.getElementById("reservation-confirmation");
+        const setErr = (id, msg) => {
+          const el = document.getElementById(id);
+          if (msg) {
+            el.textContent = msg;
+            el.classList.remove("hidden");
+          } else {
+            el.classList.add("hidden");
+          }
+        };
+
+        resForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("res-guest-name").value.trim();
+          const email = document.getElementById("res-email").value.trim();
+          const phone = document.getElementById("res-phone").value.trim();
+          const dateVal = resDateInput.value;
+          const time = document.getElementById("res-time").value;
+          const guests = document.getElementById("res-guests").value;
+          const requests = document.getElementById("res-requests").value.trim();
+
+          let valid = true;
+          setErr("err-guest-name", name.length < 2 ? (valid = false, "Please enter the primary guest name (at least 2 characters).") : "");
+          setErr("err-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? (valid = false, "Please enter a valid email address.") : "");
+          const digits = phone.replace(/\D/g, "");
+          setErr("err-phone", (digits.length < 10 || digits.length > 15) ? (valid = false, "Please enter a valid 10 to 15 digit phone number.") : "");
+
+          let dateErr = "";
+          if (!dateVal) {
+            dateErr = "Please select a preferred dining date.";
+          } else {
+            const sel = new Date(dateVal + "T00:00:00");
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            if (sel < today) dateErr = "Please choose today or an upcoming date.";
+            else if (sel.getDay() === 1) dateErr = "VELORA is closed on Mondays. Please select Tuesday through Sunday.";
+          }
+          if (dateErr) valid = false;
+          setErr("err-date", dateErr);
+          if (!valid) return;
+
+          const esc = (str) => String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+          const refId = "VLR-DEMO-" + Math.floor(1000 + Math.random() * 9000);
+          resForm.classList.add("hidden");
+          resConfirm.classList.remove("hidden");
+          resConfirm.innerHTML = `
+            <div class="pb-6 border-b border-white/10">
+              <p class="text-xs tracking-[0.2em] uppercase text-[#D4B475]">Demonstration Booking Simulated</p>
+              <h3 class="font-serif text-3xl text-[#F5F0E6] mt-1">Thank you, ${esc(name)}.</h3>
+              <p class="text-sm text-[#A8A095] mt-2">No real reservation was sent to a restaurant. Below is a preview of the confirmed guest itinerary generated for this demonstration.</p>
+            </div>
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 border border-white/10 bg-[#141419]"><dt class="text-xs uppercase tracking-[0.12em] text-[#A8A095]">Demo Reference</dt><dd class="mt-1 font-medium text-[#D4B475] tabular-nums">${refId}</dd></div>
+              <div class="p-4 border border-white/10 bg-[#141419]"><dt class="text-xs uppercase tracking-[0.12em] text-[#A8A095]">Date & Seating</dt><dd class="mt-1 text-[#F5F0E6] tabular-nums">${esc(dateVal)} · ${esc(time)} IST</dd></div>
+              <div class="p-4 border border-white/10 bg-[#141419]"><dt class="text-xs uppercase tracking-[0.12em] text-[#A8A095]">Party Size</dt><dd class="mt-1 text-[#F5F0E6] tabular-nums">${esc(guests)} ${guests === "1" ? "Guest" : "Guests"}</dd></div>
+              <div class="p-4 border border-white/10 bg-[#141419]"><dt class="text-xs uppercase tracking-[0.12em] text-[#A8A095]">Contact</dt><dd class="mt-1 text-[#F5F0E6] truncate">${esc(email)}</dd></div>
+            </dl>
+            ${requests ? `<div class="p-4 border border-white/10 bg-[#141419] text-sm"><span class="block text-xs uppercase tracking-[0.12em] text-[#A8A095] mb-1">Special Requests Noted</span><p class="text-[#F5F0E6]/90">${esc(requests)}</p></div>` : ""}
+            <div class="pt-4"><button id="res-reset-btn" type="button" class="velora-btn-primary px-6 py-3 text-xs font-medium tracking-[0.14em] uppercase bg-[#D4B475] text-[#08080A] hover:bg-[#E8D2A6]">Make Another Demo Inquiry</button></div>
+          `;
+          document.getElementById("res-reset-btn").addEventListener("click", () => {
+            resForm.reset();
+            resDateInput.value = tomorrow.toISOString().split("T")[0];
+            resConfirm.classList.add("hidden");
+            resForm.classList.remove("hidden");
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
